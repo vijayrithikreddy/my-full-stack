@@ -1,0 +1,112 @@
+.product-card {
+    width: 30%;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    margin: 1%;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.top-row h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    color: #222;
+    flex: 1;
+}
+
+.rating {
+    background: #1ba672;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.food-type {
+    display: flex;
+}
+
+.veg,
+.nonveg {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.veg {
+    background: #e7f8ec;
+    color: #198754;
+}
+
+.nonveg {
+    background: #ffe8e8;
+    color: #dc3545;
+}
+
+.description {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.bottom-row h2 {
+    margin: 0;
+    color: #ff5a00;
+    font-size: 1.4rem;
+}
+
+.bottom-row button {
+    border: none;
+    background: #ff5a00;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.bottom-row button:hover {
+    background: #e14f00;
+}
+.wishlist-btn{
+    margin: 0.5rem;
+}

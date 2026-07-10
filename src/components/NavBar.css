@@ -1,0 +1,145 @@
+/* Navbar */
+
+.nav-container {
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 6%;
+    box-sizing: border-box;
+
+    background: #E2E8F0;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.518);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo */
+
+.left h1 {
+    color: black;
+    font-size: 2rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* Right Section */
+
+.right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+/* Navigation Links */
+
+.right h4 {
+    margin: 0;
+    color: #444;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.right h4:hover {
+    color: black;
+}
+
+.right h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+
+    width: 0%;
+    height: 2px;
+
+    background: black;
+    transition: 0.3s;
+}
+
+.right h4:hover::after {
+    width: 100%;
+}
+
+/* Buttons */
+
+.right button {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Register */
+
+.right button:first-of-type {
+    background: transparent;
+    border: 2px solid black;
+    color: black;
+}
+
+.right button:first-of-type:hover {
+    background: black;
+    color: white;
+}
+
+/* Login */
+
+.right button:last-of-type {
+    background: black;
+    color: white;
+    border: none;
+}
+
+.right button:last-of-type:hover {
+    background: black;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+
+    .nav-container {
+        padding: 0 4%;
+    }
+
+    .right {
+        gap: 18px;
+    }
+
+    .left h1 {
+        font-size: 1.7rem;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+
+    .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .right button {
+        width: 120px;
+    }
+}

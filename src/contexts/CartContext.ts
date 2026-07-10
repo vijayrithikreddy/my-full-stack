@@ -1,11 +1,11 @@
 import { createContext } from "react";
 import type { CartItem } from "../interfaces/CartItem";
-import type { Product } from "../interfaces/Product";
+import type { Food } from "../interfaces/Food";
 
 export interface CartContextType{
     cart : CartItem[];
 
-    addToCart: (product: Product) => void;
+    addToCart: (product: Food) => void;
     removeFromCart: (id: number) => void;
     increaseQuantity: (id: number) => void;
     decreaseQuantity: (id: number) => void;

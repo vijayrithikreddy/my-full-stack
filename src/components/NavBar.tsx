@@ -1,68 +1,48 @@
-import { useContext } from "react";
-import { Link } from "react-router-dom";
-import { CartContext } from "../context/CartContext";
+import React, { useContext, useState } from 'react'
+import './NavBar.css'
+import { Link } from 'react-router-dom'
+import { WishListContext } from '../contexts/WishListContext'
+import { CartContext } from '../contexts/CartContext';
 
-function Navbar() {
-    let {cart} = useContext(CartContext);
+
+function NavBar({isLoggedIn,setIsLoggedIn}) {
+  
+  const {wishlist} = useContext(WishListContext);
+  const {cart} = useContext(CartContext);
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "15px 40px",
-        backgroundColor: "#2c3e50",
-        color: "white",
-      }}
-    >
-      <h2>Food Store</h2>
-
-      <ul
-        style={{
-          display: "flex",
-          listStyle: "none",
-          margin: 0,
-          padding: 0,
-          cursor: "pointer",
-        }}
-      >
-       <li style={{ marginRight: "20px" }}>
-  <Link
-    to="/"
-    style={{
-      textDecoration: "none",
-      color: "white",
-    }}
-  >
-    Home
-  </Link>
-</li>
-
-       <li style={{ marginRight: "20px" }}>
-  <Link
-    to="/register"
-    style={{
-      textDecoration: "none",
-      color: "white",
-    }}
-  >
-    Register
-  </Link>
-</li>
-       <li style={{ marginRight: "20px" }}>
-  <Link
-    to="/Cart"
-    style={{
-      textDecoration: "none",
-      color: "white",
-    }}
-  >
-    Cart {cart.length}
-  </Link>
-</li>
-      </ul>
-    </nav>
-  );
+    <>
+    <div className='nav-container'>
+    <div className='left'>
+    <h1>10MinEats</h1>
+    </div>
+    <div className='right'>
+      <Link to="/" style={{textDecoration : "none"}}>
+    <h4>Home</h4>
+    </Link>
+    <Link to="/wishlist" style={{textDecoration : "none"}}>
+    <h4>Whishlist  {wishlist.length}</h4>
+    </Link>
+    <Link to="/cart">
+    <h4>Cart  {cart.length}</h4>
+    </Link>
+    {isLoggedIn || 
+    <Link to="/register">
+    <button>Register</button>
+    </Link>
+}
+    {isLoggedIn? <Link to={"/"}>
+    <button>LogOut</button>
+    </Link>
+    :
+    <Link to={"/login"}>
+    <button>Login</button>
+    </Link>
+}
+    </div>
+    </div>
+      
+    </>
+  )
 }
 
-export default Navbar;
+export default NavBar

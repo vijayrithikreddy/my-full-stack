@@ -24,8 +24,8 @@ export function CartProvider({ children }: CartProviderProps) {
       value={{
         cart,
 
-        addToCart: (product) =>
-          setCart((draft) => addToCart(draft, product)),
+        addToCart: (Food) =>
+          setCart((draft) => addToCart(draft, Food)),
 
         removeFromCart: (id) =>
           setCart((draft) => removeFromCart(draft, id)),

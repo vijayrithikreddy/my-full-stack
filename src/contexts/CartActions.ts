@@ -1,7 +1,8 @@
 import type { CartItem } from "../interfaces/CartItem";
-import type { Product } from "../interfaces/Product";
+import type { Food } from "../interfaces/Food";
 
-export const addToCart = (draft: CartItem[], product: Product) => {
+export const addToCart = (draft: CartItem[], product: Food) => {
+    
 
     const item = draft.find(x => x.id === product.id);
 

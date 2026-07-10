@@ -1,5 +1,5 @@
-import type { Product } from "./Product";
+import type { Food } from "./Food";
 
-export interface CartItem extends Product{
-   quantity : number;
+export interface CartItem extends Food{
+    quantity : number;     
 }

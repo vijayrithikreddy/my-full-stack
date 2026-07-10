@@ -1,44 +1,35 @@
 import { useContext, useRef, useState } from "react";
-import { CartContext } from "../context/CartContext";
+import { CartContext } from "../contexts/CartContext";
+import CartItem from "./CartItem";
 import { coupons } from "../data/Coupons";
+import { useNavigate } from "react-router-dom";
 
 function Cart() {
-  const {
-    cart,
-    increaseQuantity,
-    decreaseQuantity,
-    removeFromCart,
-  } = useContext(CartContext);
+  const { cart, removeFromCart } = useContext(CartContext);
+  const navigate = useNavigate();
 
-  let itemTotal = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-  
-
-  const deliveryFee = cart.length > 0 ? 40 : 0;
-  const platformFee = cart.length > 0 ? 10 : 0;
-  const gst = Math.round(itemTotal * 0.05);
-
-  let total = itemTotal + deliveryFee + platformFee + gst;
+  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  const deliveryFee = cart.length ? 40 : 0;
+  const platformFee = cart.length ? 10 : 0;
+  let gst = Math.round(subtotal * 0.05);
+  let total = subtotal + deliveryFee + platformFee + gst;
 
   if (cart.length === 0) {
     return (
-      <div
-        style={{
-          textAlign: "center",
-          marginTop: "120px",
-        }}
-      >
-        <h1>🛒 Your Cart is Empty</h1>
-        <p>Add delicious food to get started.</p>
+      <div className="flex h-[70vh] flex-col items-center justify-center">
+        <h1 className="text-4xl font-bold text-orange-500">
+          🛒 Your Cart is Empty
+        </h1>
+
+        <p className="mt-4 text-gray-500">
+          Add your favourite food to continue.
+        </p>
       </div>
     );
   }
   const couponRef = useRef<HTMLInputElement>(null);
   const [couponPercent, setCouponPercent] = useState(0);
   const [message, setMessage] = useState("");
-
   const applyCoupon = () => {
     const couponCode = couponRef.current?.value.trim() || " ";
 
@@ -54,219 +45,177 @@ function Cart() {
       setMessage("❌ Invalid Coupon Code");
     }
   };
-  itemTotal = itemTotal - (itemTotal * (couponPercent /100));
-  total = itemTotal + deliveryFee + platformFee + gst;
+  const discount = subtotal * (couponPercent / 100);
+  const discountedTotal = subtotal - discount;
+  gst = Math.round(subtotal * 0.05);
+  total = discountedTotal + deliveryFee + platformFee + gst;
+   const getCurrentLocation = () => {
+  if (!navigator.geolocation) {
+    alert("Geolocation is not supported.");
+    return;
+  }
+};
+
+  
+  
 
   return (
-    <div
-      style={{
-        width: "85%",
-        margin: "40px auto",
-        fontFamily: "Arial",
-      }}
-    >
-      <h1>🛒 Your Cart ({cart.length} Items)</h1>
+    <div className="mx-auto grid w-[95%] max-w-7xl gap-8 py-10 lg:grid-cols-3">
 
-      {cart.map((item, index) => (
-        <div
-          key={item.id}
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            padding: "20px",
-            marginTop: "20px",
-            borderRadius: "12px",
-            boxShadow: "0 2px 10px rgba(0,0,0,0.1)",
-            background: "#fff",
-          }}
-        >
-          {/* Left */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "20px",
-            }}
-          >
-            <h3>{index + 1}.</h3>
+      {/* Left */}
 
-            <img
-              src={item.image}
-              alt={item.name}
-              style={{
-                width: "90px",
-                height: "90px",
-                borderRadius: "10px",
-                objectFit: "cover",
-              }}
-            />
+      <div className="lg:col-span-2">
 
-            <div>
-              <h3>{item.name}</h3>
-              <p
-                style={{
-                  color: "gray",
-                }}
-              >
-                ₹{item.price}
-              </p>
-            </div>
-          </div>
+        <h2 className="mb-6 text-3xl font-bold">
+          My Cart ({cart.length})
+        </h2>
 
-          {/* Quantity */}
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-            }}
-          >
-            <button
-              onClick={() => decreaseQuantity(item.id)}
-              style={{
-                padding: "5px 12px",
-                cursor: "pointer",
-              }}
-            >
-              -
-            </button>
+        <div className="space-y-5">
 
-            <h3>{item.quantity}</h3>
+          {cart.map((item) => (
+  <CartItem
+    key={item.id}
+    id={item.id}
+    name={item.name}
+    image_url={item.image_url}
+    price={item.price}
+    type={item.type}
+    quantity={item.quantity}
+    removeFromCart={removeFromCart}
+  />
+))}
 
-            <button
-              onClick={() => increaseQuantity(item.id)}
-              style={{
-                padding: "5px 12px",
-                cursor: "pointer",
-              }}
-            >
-              +
-            </button>
-          </div>
-
-          {/* Total */}
-          <div>
-            <h3>₹{item.price * item.quantity}</h3>
-          </div>
-
-          {/* Remove */}
-          <button
-            onClick={() => removeFromCart(item.id)}
-            style={{
-              background: "red",
-              color: "white",
-              border: "none",
-              padding: "10px 20px",
-              borderRadius: "8px",
-              cursor: "pointer",
-            }}
-          >
-            Remove
-          </button>
         </div>
-      ))}
-      {/* apply coupon */}
-      <div>
-        <h2>Apply the coupon</h2>
-        <input ref={couponRef} type="text" placeholder="Enter coupon here" />
-        <button onClick={applyCoupon}>Apply</button>
-        <p>{message}</p>
+
       </div>
 
-      {/* Bill Details */}
+      {/* Right */}
 
-      <div
-        style={{
-          marginTop: "40px",
-          padding: "25px",
-          borderRadius: "12px",
-          boxShadow: "0 2px 10px rgba(0,0,0,.1)",
-          background: "#fafafa",
-        }}
-      >
-        <h2>Bill Details</h2>
+      {/* Right */}
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: "15px",
-          }}
-        >
-          <span>Item Total</span>
-          <span>₹{itemTotal}</span>
-        </div>
+<div className="sticky top-24 h-fit rounded-xl bg-white p-6 shadow-lg">
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: "10px",
-          }}
-        >
-          <span>Delivery Fee</span>
-          <span>₹{deliveryFee}</span>
-        </div>
+  {/* Coupon Section */}
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: "10px",
-          }}
-        >
-          <span>Platform Fee</span>
-          <span>₹{platformFee}</span>
-        </div>
+  <div className="mb-6 rounded-xl border border-gray-200 bg-gray-50 p-4">
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            marginTop: "10px",
-          }}
-        >
-          <span>GST</span>
-          <span>₹{gst}</span>
-        </div>
+    <h3 className="mb-3 text-lg font-semibold">
+      🎁 Apply Coupon
+    </h3>
 
-        <hr
-          style={{
-            margin: "20px 0",
-          }}
-        />
+    <div className="flex gap-2">
 
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            fontWeight: "bold",
-            fontSize: "22px",
-          }}
-        >
-          <span>To Pay</span>
-          <span>₹{total}</span>
-        </div>
+      <input
+        ref={couponRef}
+        type="text"
+        placeholder="Enter coupon code"
+        className="flex-1 rounded-lg border border-gray-300 px-4 py-2 outline-none focus:border-orange-500"
+      />
 
-        <button
-          style={{
-            width: "100%",
-            marginTop: "25px",
-            background: "#fc8019",
-            color: "white",
-            border: "none",
-            padding: "16px",
-            borderRadius: "10px",
-            fontSize: "18px",
-            cursor: "pointer",
-          }}
-        >
-          Proceed To Checkout
-        </button>
+      <button className="rounded-lg bg-orange-500 px-5 py-2 font-medium text-white transition hover:bg-orange-600" onClick={applyCoupon}>
+        Apply
+      </button>
+
+    </div>
+    <p>{message}</p>
+
+    <div className="mt-4 rounded-lg bg-green-50 p-3">
+
+      <p className="font-medium text-green-700">
+        💸 Available Coupons
+      </p>
+
+      <div className="mt-2 space-y-2 text-sm">
+
+        <p>
+          <span className="font-semibold text-orange-500">
+            NEW50
+          </span>{" "}
+          - ₹50 OFF on Total value
+        </p>
+
+        <p>
+          <span className="font-semibold text-orange-500">
+            SAVE10
+          </span>{" "}
+          - Save 10% on Bill
+        </p>
+
+        <p>
+          <span className="font-semibold text-orange-500">
+            SAVE20
+          </span>{" "}
+          - Save 20% on Bill
+        </p>
+
       </div>
+
+    </div>
+
+  </div>
+
+  {/* Bill Details */}
+
+  <h2 className="mb-6 text-2xl font-bold">
+    Bill Details
+  </h2>
+
+  <div className="space-y-4">
+
+    <div className="flex justify-between">
+      <span>Item Total</span>
+      <span>₹{subtotal}</span>
+    </div>
+    <div className="flex justify-between">
+      <span>Coupon Discount</span>
+      <span>-₹{discount}</span>
+    </div>
+
+    <div className="flex justify-between">
+      <span>Delivery Fee</span>
+      <span>₹{deliveryFee}</span>
+    </div>
+
+    <div className="flex justify-between">
+      <span>Platform Fee</span>
+      <span>₹{platformFee}</span>
+    </div>
+
+    <div className="flex justify-between">
+      <span>GST</span>
+      <span>₹{gst}</span>
+    </div>
+
+    <hr />
+
+    <div className="flex justify-between text-xl font-bold">
+      <span>Grand Total</span>
+      <span>₹{total}</span>
+    </div>
+
+  </div>
+
+ <button
+  className="mt-8 w-full rounded-lg bg-orange-500 py-4 font-semibold text-white transition hover:bg-orange-600"
+  onClick={() =>
+    navigate("/checkout", {
+      state: {
+        subtotal,
+        deliveryFee,
+        platformFee,
+        gst,
+        total,
+      },
+    })
+  }
+>
+  Proceed to Checkout
+</button>
+
+</div>
+      
     </div>
   );
 }
 
-export default Cart; 
+export default Cart;
