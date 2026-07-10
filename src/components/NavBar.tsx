@@ -14,7 +14,6 @@ function NavBar({isLoggedIn,setIsLoggedIn} : NavBarProps) {
   
   const {wishlist} = useContext(WishListContext);
   const {cart} = useContext(CartContext);
-  const navigate = useNavigate();
   return (
     <>
     <div className='nav-container'>
