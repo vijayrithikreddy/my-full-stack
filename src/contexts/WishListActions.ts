@@ -1,5 +1,5 @@
 import type { Draft } from "immer";
-import type { Food } from "../interfaces/food";
+import type { Food } from "../interfaces/Food";
 
 export function addToWishlist(
   draft: Draft<Food[]>,

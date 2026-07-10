@@ -4,8 +4,8 @@ import { useLocation, useNavigate } from "react-router-dom";
 import QRCode from "react-qr-code";
 import { FaLocationArrow } from "react-icons/fa";
 import { sendOrderEmail } from "../service/EmailService";
-import { clearCart } from "../contexts/CartActions";
 import { getAddressFromLocation } from "../apis/LocationApis";
+import { toast } from "react-toastify";
 
 function Checkout() {
     const {cart,clearCart} = useContext(CartContext)
@@ -78,7 +78,7 @@ navigator.geolocation.getCurrentPosition(
       },
       
     }
-    alert("Order placed Sucessfully")
+    toast.success("Order placed Sucessfully")
     await sendOrderEmail(order);
     clearCart();
     navigate("/cart");

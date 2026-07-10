@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { useImmer } from "use-immer";
-import type { Food } from "../interfaces/food";
+import type { Food } from "../interfaces/Food";
 import { WishListContext } from "./WishListContext";
 import {
   addToWishlist,

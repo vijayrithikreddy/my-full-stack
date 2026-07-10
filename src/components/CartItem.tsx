@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { CartContext } from "../contexts/CartContext";
 
 interface CartItemProps {
@@ -19,7 +19,7 @@ function CartItem({
   type,
   quantity = 1
 }: CartItemProps) {
-    const{addToCart,decreaseQuantity,increaseQuantity,removeFromCart} = useContext(CartContext);
+    const{decreaseQuantity,increaseQuantity,removeFromCart} = useContext(CartContext);
   return (
     <div className="flex flex-col items-center gap-5 rounded-xl bg-white p-5 shadow-md md:flex-row">
 

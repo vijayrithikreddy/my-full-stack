@@ -1,4 +1,3 @@
-import { useState } from "react";
 import "./HeroSection.css";
 import { FaSearch } from "react-icons/fa";
 

@@ -1,4 +1,4 @@
-import type { Food } from "./interfaces/food";
+import type { Food } from "./interfaces/Food";
 
 
 export const foods: Food[] = [

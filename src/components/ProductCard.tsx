@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import  { useContext } from "react";
 import "./ProductCard.css";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { WishListContext } from "../contexts/WishListContext";

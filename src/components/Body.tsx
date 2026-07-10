@@ -1,4 +1,3 @@
-import React from 'react'
 import ProductCard from './ProductCard'
 import { foods } from '../data'
 import './Body.css'

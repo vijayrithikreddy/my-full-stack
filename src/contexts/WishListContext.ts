@@ -1,5 +1,4 @@
 import { createContext } from "react";
-import WishList from "../components/WishList";
 import type { Food } from "../interfaces/Food";
 
 export interface WishListType{

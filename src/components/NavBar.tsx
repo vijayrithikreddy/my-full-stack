@@ -1,11 +1,11 @@
-import React, { useContext, useState } from 'react'
+import  { useContext} from 'react'
 import './NavBar.css'
 import { Link } from 'react-router-dom'
 import { WishListContext } from '../contexts/WishListContext'
 import { CartContext } from '../contexts/CartContext';
 
 
-function NavBar({isLoggedIn,setIsLoggedIn}) {
+function NavBar({isLoggedIn}) {
   
   const {wishlist} = useContext(WishListContext);
   const {cart} = useContext(CartContext);

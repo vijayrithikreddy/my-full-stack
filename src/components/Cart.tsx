@@ -49,13 +49,6 @@ function Cart() {
   const discountedTotal = subtotal - discount;
   gst = Math.round(subtotal * 0.05);
   total = discountedTotal + deliveryFee + platformFee + gst;
-   const getCurrentLocation = () => {
-  if (!navigator.geolocation) {
-    alert("Geolocation is not supported.");
-    return;
-  }
-};
-
   
   
 
