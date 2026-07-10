@@ -5,6 +5,7 @@ import './Body.css'
 interface BodyProps {
   search: string;
 }
+//changes
 
 function Body({search} : BodyProps) {
   const filteredFoods = foods.filter(food =>

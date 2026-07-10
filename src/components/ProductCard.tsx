@@ -11,7 +11,7 @@ interface ProductCardProps {
   price: number;
   rating: number;
   description: string;
-  type: string;
+  type: "veg" | "nonveg";
 }
 function ProductCard(props : ProductCardProps) {
   const {addToWishlist, isWishlisted,removeFromWishlist} = useContext(WishListContext);
