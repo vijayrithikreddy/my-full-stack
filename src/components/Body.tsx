@@ -2,7 +2,11 @@ import ProductCard from './ProductCard'
 import { foods } from '../data'
 import './Body.css'
 
-function Body({search}) {
+interface BodyProps {
+  search: string;
+}
+
+function Body({search} : BodyProps) {
   const filteredFoods = foods.filter(food =>
     food.name.toLowerCase().includes(search.toLowerCase())
   );

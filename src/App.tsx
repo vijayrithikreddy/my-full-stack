@@ -17,8 +17,7 @@ function App() {
   return (
     <BrowserRouter>
 
-      <NavBar isLoggedIn={isLoggedIn}
-        setIsLoggedIn={setIsLoggedIn} />
+      <NavBar isLoggedIn={isLoggedIn} />
 
       <Routes>
 

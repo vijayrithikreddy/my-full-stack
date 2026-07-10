@@ -4,8 +4,10 @@ import type { LoginRequest } from "../interfaces/LoginRequest";
 import { serviceLogin } from "../service/AuthService";
 import { toast } from "react-toastify";
 
-
-function Login({setIsLoggedIn}) {
+interface LoginProps {
+  setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
+}
+function Login({setIsLoggedIn} : LoginProps) {
   const {
     register,
     handleSubmit,

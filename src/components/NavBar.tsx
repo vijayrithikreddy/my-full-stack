@@ -4,8 +4,11 @@ import { Link } from 'react-router-dom'
 import { WishListContext } from '../contexts/WishListContext'
 import { CartContext } from '../contexts/CartContext';
 
+interface NavBarProps {
+  isLoggedIn: boolean;
+}
 
-function NavBar({isLoggedIn}) {
+function NavBar({isLoggedIn} : NavBarProps) {
   
   const {wishlist} = useContext(WishListContext);
   const {cart} = useContext(CartContext);

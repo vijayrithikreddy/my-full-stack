@@ -1,4 +1,4 @@
-import React, { useContext } from 'react'
+import { useContext } from 'react'
 import { WishListContext } from '../contexts/WishListContext'
 import ProductCard from './ProductCard';
 

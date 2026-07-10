@@ -1,7 +1,12 @@
 import "./HeroSection.css";
 import { FaSearch } from "react-icons/fa";
 
-function HeroSection({search,setSearch}) {
+interface HeroSectionProps {
+  search: string;
+  setSearch: React.Dispatch<React.SetStateAction<string>>;
+}
+
+function HeroSection({search,setSearch} : HeroSectionProps) {
   return (
     <section className="hero">
 

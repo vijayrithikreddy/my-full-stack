@@ -4,7 +4,16 @@ import { FaHeart, FaRegHeart } from "react-icons/fa";
 import { WishListContext } from "../contexts/WishListContext";
 import { CartContext } from "../contexts/CartContext";
 
-function ProductCard(props) {
+interface ProductCardProps {
+  id: number;
+  name: string;
+  image_url: string;
+  price: number;
+  rating: number;
+  description: string;
+  type: string;
+}
+function ProductCard(props : ProductCardProps) {
   const {addToWishlist, isWishlisted,removeFromWishlist} = useContext(WishListContext);
   const {addToCart} = useContext(CartContext);
   
