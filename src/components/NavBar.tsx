@@ -1,17 +1,20 @@
 import  { useContext} from 'react'
 import './NavBar.css'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { WishListContext } from '../contexts/WishListContext'
 import { CartContext } from '../contexts/CartContext';
+import { toast } from 'react-toastify';
 
 interface NavBarProps {
   isLoggedIn: boolean;
+  setIsLoggedIn: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-function NavBar({isLoggedIn} : NavBarProps) {
+function NavBar({isLoggedIn,setIsLoggedIn} : NavBarProps) {
   
   const {wishlist} = useContext(WishListContext);
   const {cart} = useContext(CartContext);
+  const navigate = useNavigate();
   return (
     <>
     <div className='nav-container'>
@@ -34,7 +37,10 @@ function NavBar({isLoggedIn} : NavBarProps) {
     </Link>
 }
     {isLoggedIn? <Link to={"/"}>
-    <button>LogOut</button>
+    <button onClick={()=>{
+      setIsLoggedIn(false);
+      toast.success("Logged Out Successfully")
+    }}>LogOut</button>
     </Link>
     :
     <Link to={"/login"}>
