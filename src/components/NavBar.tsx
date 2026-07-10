@@ -1,6 +1,6 @@
 import  { useContext} from 'react'
 import './NavBar.css'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { WishListContext } from '../contexts/WishListContext'
 import { CartContext } from '../contexts/CartContext';
 import { toast } from 'react-toastify';
